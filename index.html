@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      z-index: 2;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    .yes-button,
+    .no-button {
+      font-size: 20px;
+      padding: 14px 30px;
+      cursor: pointer;
+    }
+
+    /* Dancing cats */
+    .cat {
+      position: absolute;
+      font-size: 60px;
+      opacity: 0.35;
+      animation: dance 0.8s infinite alternate;
+    }
+
+    @keyframes dance {
+      from {
+        transform: translateX(-15px) rotate(-10deg);
+      }
+      to {
+        transform: translateX(15px) rotate(10deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background cats -->
+  <div class="cat" style="top:10%; left:10%;">🐱</div>
+  <div class="cat" style="top:70%; left:15%;">🐱</div>
+  <div class="cat" style="top:30%; left:80%;">🐱</div>
+  <div class="cat" style="top:80%; left:70%;">🐱</div>
+
+  <h1>Will you be my Valentine? 💌</h1>
+
+  <div class="buttons">
+    <button class="yes-button">Yes ❤️</button>
+    <button class="no-button">No 😐</button>
+  </div>
+
+  <script>
+    const yesButton = document.querySelector(".yes-button");
+    const noButton = document.querySelector(".no-button");
+
+    const noMessages = [
+      "Are you sure? 🤨",
+      "Think about it 🤔",
+      "Pookie please… 🥺",
+      "Come on 😭",
+      "You know you want to 😏"
+    ];
+
+    let messageIndex = 0;
+
+    noButton.addEventListener("click", () => {
+      // Change NO text
+      noButton.textContent = noMessages[messageIndex];
+      messageIndex = (messageIndex + 1) % noMessages.length;
+
+      // YES grows FAST (exponential)
+      const yesSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+      yesButton.style.fontSize = `${yesSize * 1.6}px`;
+
+      // NO shrinks exponentially
+      const noSize = parseFloat(
+        window.getComputedStyle(noButton).fontSize
+      );
+      noButton.style.fontSize = `${noSize * 0.7}px`;
+
+      // Eventually remove NO
+      if (noSize < 8) {
+        noButton.style.display = "none";
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1 style="font-size:60px;">LET'S GOOOO 💖🐱</h1>
+        <p>You just made my Valentine 🥰</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
